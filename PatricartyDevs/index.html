@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patricarty Devs | Indie Game Studio</title>
+  <meta name="description" content="Patricarty Devs is an independent game studio. Play Wizard's Wager on Google Play and Cart Capers on Steam." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Patricarty Devs" />
+  <meta property="og:description" content="Small, replayable games with a bit of chaos. Wizard's Wager on Google Play, Cart Capers on Steam." />
+  <meta property="og:url" content="https://snowyhit.github.io/PatricartyDevs/" />
+  <meta property="og:image" content="https://snowyhit.github.io/PatricartyDevs/img/cc-1.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8a1f'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%2314111c'%3EPD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14111c;
+      --ink-2: #1c1827;
+      --panel: #221d30;
+      --line: rgba(255, 240, 220, 0.10);
+      --text: #f6efe6;
+      --muted: #b4aabb;
+      --accent: #ff8a1f;
+      --accent-2: #ffc23d;
+      --wizard: #8b5cf6;
+      --wizard-glow: rgba(139, 92, 246, 0.35);
+      --cart: #3fb6ff;
+      --cart-glow: rgba(63, 182, 255, 0.30);
+      --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --radius: 20px;
+      --wrap: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(20, 17, 28, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: var(--ink);
+      display: grid; place-items: center;
+      font-family: var(--display); font-weight: 800; font-size: 15px;
+      transform: rotate(-6deg);
+      box-shadow: 3px 3px 0 var(--accent-2);
+    }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px;
+      padding: 8px 14px; border-radius: 999px; transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 96px 0 88px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(600px 380px at 82% 20%, rgba(255,138,31,0.18), transparent 70%),
+        radial-gradient(520px 360px at 8% 90%, var(--wizard-glow), transparent 70%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-2);
+      padding: 6px 12px; border: 1px solid rgba(255,194,61,0.3); border-radius: 999px;
+      background: rgba(255,194,61,0.06);
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,0.18); }
+    h1 {
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(44px, 7.4vw, 88px);
+      line-height: 0.95; letter-spacing: -0.035em;
+      margin: 22px 0 20px;
+    }
+    h1 .hl { color: var(--accent); display: inline-block; transform: rotate(-2deg); }
+    .lede { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 32px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 22px; border-radius: 14px;
+      font-weight: 700; font-size: 15px; text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s;
+      border: 0; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--ink); box-shadow: 0 4px 0 #c45f00; }
+    .btn-primary:hover { box-shadow: 0 6px 0 #c45f00; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.10); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    .collage { position: relative; height: 440px; }
+    .collage .card {
+      position: absolute; border-radius: 18px; overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      transition: transform .35s ease;
+    }
+    .collage .c1 { width: 78%; right: 0; top: 18px; transform: rotate(4deg); }
+    .collage .c2 { width: 44%; left: 0; top: 70px; transform: rotate(-7deg); z-index: 2; border-color: rgba(139,92,246,0.5); }
+    .collage .c3 { width: 60%; right: 6%; bottom: 0; transform: rotate(-2deg); z-index: 1; }
+    .collage:hover .c1 { transform: rotate(6deg) translateY(-6px); }
+    .collage:hover .c2 { transform: rotate(-9deg) translateX(-6px); }
+    .collage:hover .c3 { transform: rotate(0deg) translateY(4px); }
+    .sticker {
+      position: absolute; z-index: 3; right: -8px; top: -6px;
+      background: var(--accent-2); color: var(--ink);
+      font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.1;
+      width: 92px; height: 92px; border-radius: 50%;
+      display: grid; place-items: center; text-align: center;
+      transform: rotate(12deg);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 88px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+    h2 {
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.03em; line-height: 1;
+      margin: 0;
+    }
+    .section-head p { color: var(--muted); max-width: 420px; margin: 0; }
+
+    /* ---------- Game showcase ---------- */
+    .game {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 44px;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+    .game::before {
+      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      filter: blur(40px); opacity: 0.9; pointer-events: none;
+    }
+    .game.wizard::before { background: radial-gradient(circle, var(--wizard-glow), transparent 65%); top: -260px; right: -200px; }
+    .game.cart::before { background: radial-gradient(circle, var(--cart-glow), transparent 65%); bottom: -280px; left: -220px; }
+    .game > * { position: relative; }
+
+    .game-top { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+    .game-id { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+    .game-icon { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 24px rgba(0,0,0,0.4); image-rendering: pixelated; }
+    .game-logo { width: 220px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
+    .game h3 { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 6px; }
+    .game .sub { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+    .chips li {
+      font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: #e6dcef;
+    }
+    .chips li.live { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.35); color: #86efac; }
+    .tagline { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+    .wizard .tagline { color: #c4b5fd; }
+    .cart .tagline { color: #93d8ff; }
+    .game p.desc { color: #d6cede; margin: 0 0 24px; }
+
+    .features { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+    .features li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 15px; color: #e6dcef; }
+    .features .ico {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+    }
+    .features b { color: var(--text); }
+    .fineprint { font-size: 12.5px; color: var(--muted); margin: 18px 0 0; }
+
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 22px 12px 18px; border-radius: 14px;
+      background: #000; color: #fff; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: transform .15s ease, border-color .15s;
+    }
+    .store-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.45); }
+    .store-btn svg { width: 28px; height: 28px; flex: none; }
+    .store-btn small { display: block; font-size: 11px; opacity: 0.75; line-height: 1.1; letter-spacing: 0.02em; }
+    .store-btn strong { display: block; font-size: 18px; line-height: 1.15; font-weight: 700; }
+    .store-btn.steam { background: linear-gradient(135deg, #1b2838, #2a475e); }
+
+    /* Screenshots */
+    .shots {
+      display: grid; grid-auto-flow: column; gap: 14px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 4px 14px; margin: 0 -4px;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    .shots button {
+      padding: 0; border: 0; background: none; cursor: zoom-in;
+      scroll-snap-align: start; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      transition: transform .2s ease;
+    }
+    .shots button:hover { transform: translateY(-4px); }
+    .shots button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .shots.portrait { grid-auto-columns: 168px; }
+    .shots.portrait img { aspect-ratio: 9 / 16; width: 100%; object-fit: cover; image-rendering: pixelated; }
+    .wizard .phones { display: flex; justify-content: center; }
+    .phone-hero { width: 230px; border-radius: 26px; border: 6px solid #0b0910; box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.4); image-rendering: pixelated; transform: rotate(3deg); }
+    .wizard .gallery { margin-top: 36px; }
+
+    .cart-feature { border-radius: 18px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.45); border: 1px solid var(--line); }
+    .shots.landscape { grid-auto-columns: 280px; margin-top: 36px; }
+    .shots.landscape img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+    .gallery-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
+    .gallery-label + .shots { margin-top: 0; }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .about p { color: #d6cede; font-size: 17px; margin: 0 0 16px; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .value {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px;
+    }
+    .value .emoji { font-size: 26px; }
+    .value h4 { font-family: var(--display); font-size: 18px; margin: 10px 0 4px; letter-spacing: -0.01em; }
+    .value p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* ---------- Contact ---------- */
+    .contact-card {
+      position: relative; overflow: hidden;
+      background: var(--accent); color: var(--ink);
+      border-radius: 28px; padding: 56px 48px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+    }
+    .contact-card::after {
+      content: "PD"; position: absolute; right: -20px; bottom: -70px;
+      font-family: var(--display); font-weight: 800; font-size: 260px; line-height: 1;
+      color: rgba(20,17,28,0.08); pointer-events: none;
+    }
+    .contact-card h2 { color: var(--ink); }
+    .contact-card p { font-size: 17px; margin: 14px 0 0; max-width: 460px; color: #3a2410; }
+    .contact-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: relative; z-index: 1; }
+    .btn-dark { background: var(--ink); color: var(--text); box-shadow: 0 4px 0 rgba(0,0,0,0.35); overflow-wrap: anywhere; }
+    .btn-dark:hover { box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+    .contact-actions a.plain { color: var(--ink); font-weight: 600; font-size: 14px; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 28px; }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+    footer a:first-child { margin-left: 0; }
+    footer a:hover { color: var(--text); }
+
+    /* ---------- Lightbox ---------- */
+    dialog.lightbox {
+      border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh;
+    }
+    dialog.lightbox::backdrop { background: rgba(8, 6, 12, 0.88); }
+    dialog.lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 14px; margin: 0 auto; }
+    dialog.lightbox img.px { image-rendering: pixelated; }
+    .lb-bar { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+    .lb-bar button {
+      background: rgba(255,255,255,0.12); color: #fff; border: 0; border-radius: 999px;
+      width: 44px; height: 44px; font-size: 20px; cursor: pointer;
+    }
+    .lb-bar button:hover { background: rgba(255,255,255,0.22); }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .collage .card, .btn, .shots button, .store-btn { transition: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero { padding: 56px 0 64px; }
+      .hero .wrap, .game-top, .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .collage { height: 340px; max-width: 520px; width: 100%; margin: 0 auto; }
+      .wizard .phones { order: -1; }
+      .game { padding: 28px 22px; border-radius: 22px; }
+      .contact-card { padding: 40px 26px; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .nav-links a { padding: 8px 10px; font-size: 13px; }
+      .nav-links a.hide-sm { display: none; }
+      .collage { height: 260px; }
+      .sticker { width: 74px; height: 74px; font-size: 12px; }
+      .values { grid-template-columns: 1fr; }
+      .game-logo { width: 170px; }
+      .phone-hero { width: 190px; }
+      .shots.landscape { grid-auto-columns: 240px; }
+      .shots.portrait { grid-auto-columns: 140px; }
+      .stats { gap: 24px; }
+      footer a { margin-left: 0; margin-right: 16px; }
+      .btn-dark { font-size: 13px; padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark">PD</span> Patricarty Devs</a>
+      <div class="nav-links">
+        <a href="#games">Games</a>
+        <a href="#about" class="hide-sm">Studio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> 2 games out now</span>
+        <h1>We make games with a <span class="hl">little chaos</span> in them.</h1>
+        <p class="lede">Patricarty Devs is an independent game studio. We make small, replayable games that are easy to pick up and hard to put down, for phones and PC.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#games">See our games
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>live games</span></div>
+          <div class="stat"><b>Android + PC</b><span>Google Play &amp; Steam</span></div>
+          <div class="stat"><b>Since 2024</b><span>making games</span></div>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="card c1"><img src="img/cc-2.jpg" alt=""></div>
+        <div class="card c3"><img src="img/cc-3.jpg" alt=""></div>
+        <div class="card c2"><img src="img/ww-4.png" alt="" style="image-rendering: pixelated"></div>
+        <div class="sticker">Play<br>now!</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="games">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Our games</h2>
+          <p>A pixel-art wizard who gambles with every spell, and a shopping cart you can never get off.</p>
+        </div>
+
+        <!-- Wizard's Wager -->
+        <article class="game wizard reveal" id="wizards-wager">
+          <div class="game-top">
+            <div>
+              <div class="game-id">
+                <img class="game-icon" src="img/ww-icon.png" alt="Wizard's Wager app icon" width="84" height="84">
+                <div>
+                  <h3>Wizard's Wager: Idle Tower</h3>
+                  <div class="sub">Mobile · Roguelite · Idle</div>
+                </div>
+              </div>
+              <ul class="chips">
+                <li class="live">Live on Google Play</li>
+                <li>Android</li>
+                <li>Pixel art</li>
+                <li>Free to play</li>
+              </ul>
+              <p class="tagline">Every spell is a risk. Take it and protect your tower.</p>
+              <p class="desc">You are the Gambler Wizard, and your magic runs on luck. Every spell is its own minigame: flip a coin for a Spark, stop the slot reels for a Fireball, roll the dice to unleash Chaos. Then push your luck down a cursed casino dungeon, one floor at a time.</p>
+              <ul class="features">
+                <li><span class="ico">🎰</span><span><b>Every spell is a minigame.</b> Coin flips, slot reels, dice, roulette and loot crates, with the odds one long-press away.</span></li>
+                <li><span class="ico">🏰</span><span><b>Five themed biomes.</b> From the Crypt of Chips to the Void Casino, with a boss on every 10th floor.</span></li>
+                <li><span class="ico">🔮</span><span><b>A different wizard every dive.</b> 26 relics, 15 Spell Twists and risky Pacts to build around.</span></li>
+                <li><span class="ico">🌙</span><span><b>Your tower earns while you rest.</b> Grow a humble hut into an arcane megastructure that keeps making gold offline.</span></li>
+              </ul>
+              <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.Patricarty.WizardsWager" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2L3.6 1.8z"/><path fill="#FBBC04" d="M17 15.4 13.6 12 17 8.6l4 2.3c1.1.6 1.1 1.7 0 2.3l-4 2.2z"/><path fill="#EA4335" d="M17 15.4 13.6 12 3.6 22.2c.4.4 1 .4 1.7 0L17 15.4z"/><path fill="#4285F4" d="M17 8.6 5.3 1.8c-.7-.4-1.3-.4-1.7 0L13.6 12 17 8.6z"/></svg>
+                <span><small>GET IT ON</small><strong>Google Play</strong></span>
+              </a>
+              <p class="fineprint">Wizard's Wager is a fantasy game for entertainment. It has no real-money gambling and no real-money prizes.</p>
+            </div>
+            <div class="phones">
+              <img class="phone-hero" src="img/ww-3.png" alt="Wizard's Wager gameplay: the Spark coin-flip minigame against Lady Luck" width="405" height="720">
+            </div>
+          </div>
+          <div class="gallery">
+            <div class="gallery-label">Screenshots</div>
+            <div class="shots portrait" data-gallery="ww">
+              <button type="button"><img loading="lazy" src="img/ww-1.png" alt="Mystic Crate minigame in the Molten Vault" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-2.png" alt="Fireball slots minigame" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-4.png" alt="Arcane Roulette wheel" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-5.png" alt="Spell selection bar during a boss fight" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-6.png" alt="Flipping a coin against a Goblin Gambler" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-7.png" alt="Dodging an attack in the Crypt of Chips" width="405" height="720"></button>
+              <button type="button"><img loading="lazy" src="img/ww-8.png" alt="Shield buff in the Crypt of Chips" width="405" height="720"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cart Capers -->
+        <article class="game cart reveal" id="cart-capers">
+          <div class="game-top">
+            <div>
+              <div class="game-id">
+                <img class="game-logo" src="img/cc-header.jpg" alt="Cart Capers logo" width="460" height="215">
+              </div>
+              <h3>Cart Capers</h3>
+              <div class="sub" style="margin-bottom:18px">PC · Physics · Casual racing</div>
+              <ul class="chips">
+                <li class="live">Out now on Steam</li>
+                <li>Windows</li>
+                <li>Online co-op</li>
+                <li>Controller support</li>
+              </ul>
+              <p class="tagline">Get in the cart. You're not getting out.</p>
+              <p class="desc">A fever-dream physics game where you roll, jump and steer a shopping cart through a string of strange, dream-like levels. Simple controls, wildly unpredictable physics, and you can't stop rolling.</p>
+              <ul class="features">
+                <li><span class="ico">🛒</span><span><b>Dreams to roll through.</b> Every level brings new layouts, obstacles and surprises.</span></li>
+                <li><span class="ico">👥</span><span><b>Up to 5 players.</b> Go solo or team up online and get to the end together.</span></li>
+                <li><span class="ico">🎲</span><span><b>A new rider every run.</b> Different characters and carts each time you play.</span></li>
+                <li><span class="ico">🌍</span><span><b>English, Japanese and Turkish,</b> with full audio and subtitles, plus 8 Steam achievements.</span></li>
+              </ul>
+              <a class="store-btn steam" href="https://store.steampowered.com/app/3582170/Cart_Capers/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M11.98 0C5.67 0 .5 4.86 0 11.04l6.44 2.66a3.4 3.4 0 0 1 1.92-.6h.19l2.86-4.15v-.06a4.53 4.53 0 1 1 4.53 4.53h-.1l-4.08 2.91v.16a3.4 3.4 0 0 1-6.73.68L.4 15.33A12 12 0 1 0 11.98 0zM7.54 18.21l-1.47-.61a2.55 2.55 0 1 0 1.4-3.36l1.52.63a1.88 1.88 0 1 1-1.45 3.34zm11.41-9.3a3.02 3.02 0 1 0-3.02 3.02 3.02 3.02 0 0 0 3.02-3.02zm-5.28 0a2.27 2.27 0 1 1 2.27 2.27 2.27 2.27 0 0 1-2.27-2.27z"/></svg>
+                <span><small>AVAILABLE ON</small><strong>Steam</strong></span>
+              </a>
+              <p class="fineprint">Released 4 July 2025 · Windows 10 64-bit</p>
+            </div>
+            <div>
+              <div class="cart-feature"><img src="img/cc-1.jpg" alt="Cart Capers: a knight rides a shopping cart along a forest path" width="1280" height="720"></div>
+            </div>
+          </div>
+          <div class="gallery-label">Screenshots</div>
+          <div class="shots landscape" data-gallery="cc">
+            <button type="button"><img loading="lazy" src="img/cc-2.jpg" alt="Riding a cart across city rooftops" width="1280" height="720"></button>
+            <button type="button"><img loading="lazy" src="img/cc-3.jpg" alt="Two players racing past a volcano" width="1280" height="720"></button>
+            <button type="button"><img loading="lazy" src="img/cc-4.jpg" alt="Cart drifting down a steep road" width="1280" height="720"></button>
+            <button type="button"><img loading="lazy" src="img/cc-5.jpg" alt="Floating obstacle course in the sky" width="1280" height="720"></button>
+            <button type="button"><img loading="lazy" src="img/cc-6.jpg" alt="Stone ruins dream level" width="1280" height="720"></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <h2 style="margin-bottom:22px">The studio</h2>
+          <p>Patricarty Devs is a small independent studio that has been making games since 2024. We like ideas that sound a bit silly out loud, like a wizard who bets on his own spells or a race you can't step out of, and then we polish them until they're fun to play again and again.</p>
+          <p>We build for both mobile and PC, and we read every message players send us.</p>
+        </div>
+        <div class="values reveal">
+          <div class="value"><div class="emoji">🎲</div><h4>Fun first</h4><p>If it doesn't make us laugh in playtests, it doesn't ship.</p></div>
+          <div class="value"><div class="emoji">⚡</div><h4>Quick to start</h4><p>Short runs and simple controls that fit into any break.</p></div>
+          <div class="value"><div class="emoji">🔁</div><h4>Made to replay</h4><p>Random runs, new builds and a reason to try once more.</p></div>
+          <div class="value"><div class="emoji">💬</div><h4>Player-made</h4><p>Feedback turns into updates. Tell us what you think.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div>
+            <h2>Say hello</h2>
+            <p>Found a bug, have an idea, want to write about our games or work with us? Send us an email.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-dark" href="mailto:trustmeiamadolphin@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              trustmeiamadolphin@gmail.com
+            </a>
+            <a class="plain" href="../privacy-policy/">Privacy policy →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Patricarty Devs</span>
+      <span>
+        <a href="https://play.google.com/store/apps/details?id=com.Patricarty.WizardsWager" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://store.steampowered.com/app/3582170/Cart_Capers/" target="_blank" rel="noopener">Steam</a>
+        <a href="../privacy-policy/">Privacy</a>
+      </span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <button type="button" id="lb-prev" aria-label="Previous screenshot">‹</button>
+      <button type="button" id="lb-close" aria-label="Close">✕</button>
+      <button type="button" id="lb-next" aria-label="Next screenshot">›</button>
+    </div>
+  </dialog>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Screenshot lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    let set = [], idx = 0;
+    function show(i) {
+      idx = (i + set.length) % set.length;
+      const img = set[idx];
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbImg.classList.toggle('px', img.closest('[data-gallery="ww"]') !== null);
+    }
+    document.querySelectorAll('.shots').forEach(g => {
+      const imgs = [...g.querySelectorAll('img')];
+      g.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+        set = imgs; show(i); lb.showModal();
+      }));
+    });
+    document.getElementById('lb-prev').onclick = () => show(idx - 1);
+    document.getElementById('lb-next').onclick = () => show(idx + 1);
+    document.getElementById('lb-close').onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+
+    // Reveal on scroll
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      }), { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(el => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
