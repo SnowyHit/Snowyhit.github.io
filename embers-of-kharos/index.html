@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>EmbersOfKharos</title>
+    <!--
+      Embers of Kharos web page: the game fills the browser window (or the page that embeds it) on desktop and phone
+      alike, and follows it as it is resized or turned. The game itself fits its art and UI to whatever shape it gets.
+      No viewport-fit=cover: a phone's browser then keeps the page out of the camera notch.
+    -->
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #140c0a; }
+      #unity-canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #140c0a; outline: none; }
+      #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(60vw, 420px); text-align: center;
+                 font: 16px monospace; color: #ff9e40; }
+      #bar { margin-top: 12px; height: 10px; border: 2px solid #5c3a26; }
+      #fill { height: 100%; width: 0; background: #ff9e40; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">EMBERS OF KHAROS<div id="bar"><div id="fill"></div></div></div>
+    <script src="Build/WebGL.loader.js"></script>
+    <script>
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "EmbersOfKharos",
+        productVersion: "1.0",
+        // Write saves and settings through to the browser's storage as they happen. Without it Unity only keeps them in
+        // memory, and closing the tab loses them.
+        autoSyncPersistentDataPath: true,
+      }, (progress) => {
+        document.querySelector("#fill").style.width = (100 * progress) + "%";
+      }).then(() => {
+        document.querySelector("#loading").remove();
+      }).catch((message) => {
+        // Why not alert(): itch.io shows the game in a frame, where a popup is easy to miss or blocked outright.
+        const loading = document.querySelector("#loading");
+        loading.style.color = "#e8d8c8";
+        loading.textContent = "The game could not start in this browser. " + message;
+      });
+    </script>
+  </body>
+</html>
